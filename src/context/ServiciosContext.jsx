@@ -7,7 +7,8 @@ import {
 
 const ServiciosContext = createContext();
 
-const API_URL = '/api/servicios';
+const API_BASE_URL = import.meta.env.VITE_API_URL || '';
+const API_URL = `${API_BASE_URL}/api/servicios`;
 
 
 export function ServiciosProvider({ children }) {
