@@ -1,0 +1,18 @@
+:root {
+    --primary: #E91E63;
+    --primary-hover: #D81B60;
+    --secondary: #FCE4EC;
+    --light-pink: #F8BBD0;
+    --gold: #D4AF37;
+    --background: #FFF8FB;
+    --white: #FFFFFF;
+    --text: #424242;
+    --text-light: #757575;
+    --success: #4CAF50;
+    --warning: #FF9800;
+    --danger: #F44336;
+    --info: #2196F3;
+    --shadow: 0 10px 30px rgba(0,0,0,.08);
+    --radius: 20px;
+    --transition: .3s ease;
+}
