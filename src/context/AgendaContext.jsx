@@ -7,8 +7,7 @@ import {
 
 const AgendaContext = createContext();
 
-const API_URL =
-  'http://localhost:5000/api/citas';
+const API_URL = '/api/citas';
 
 
 export function AgendaProvider({

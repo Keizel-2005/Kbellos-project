@@ -2,6 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import dns from 'dns';
+import fs from 'fs';
+import path from 'path';
 
 import connectDatabase from './config/database.js';
 
@@ -25,6 +27,7 @@ const app = express();
 
 const PORT =
   process.env.PORT || 5000;
+const DIST_DIR = path.resolve(process.cwd(), 'dist');
 
 
 app.use(
@@ -88,6 +91,18 @@ app.get(
   }
 );
 
+if (fs.existsSync(DIST_DIR)) {
+  app.use(express.static(DIST_DIR));
+
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api/')) {
+      return next();
+    }
+
+    res.sendFile(path.join(DIST_DIR, 'index.html'));
+  });
+}
+
 
 const startServer = async () => {
 
@@ -97,6 +112,7 @@ const startServer = async () => {
 
     app.listen(
       PORT,
+      '0.0.0.0',
       () => {
 
         console.log('');
@@ -105,7 +121,7 @@ const startServer = async () => {
         console.log('============================================');
 
         console.log(
-          `Servidor ejecutándose en http://localhost:${PORT}`
+          `Servidor ejecutándose en http://0.0.0.0:${PORT}`
         );
 
         console.log('');

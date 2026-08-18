@@ -7,7 +7,7 @@ import {
 
 const ClientesContext = createContext();
 
-const API_URL = 'http://localhost:5000/api/clientes';
+const API_URL = '/api/clientes';
 
 
 export function ClientesProvider({ children }) {

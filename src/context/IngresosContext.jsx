@@ -7,8 +7,7 @@ import {
 
 const IngresosContext = createContext();
 
-const API_URL =
-  'http://localhost:5000/api/ingresos';
+const API_URL = '/api/ingresos';
 
 
 export function IngresosProvider({
